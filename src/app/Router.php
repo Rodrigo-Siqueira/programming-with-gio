@@ -10,6 +10,10 @@ class Router
 {
     private array $routes = [];
 
+    public function __construct(private Container $container)
+    {
+    }
+
     public function register(string $requestMethod, string $route, callable|array $action): self
     {
         $this->routes[$requestMethod][$route] = $action;
@@ -32,7 +36,7 @@ class Router
         return $this->routes;
     }
 
-    public function resolve(string $requestUrl, string $requestMethod): ?array
+    public function resolve(string $requestUrl, string $requestMethod)
     {
         $route = explode('?', $requestUrl)[0];
         $action = $this->routes[$requestMethod][$route] ?? null;
@@ -48,7 +52,7 @@ class Router
         [$class, $method] = $action;
 
         if (class_exists($class)) {
-            $class = new $class();
+            $class = $this->container->get($class);
 
             if (method_exists($class, $method)) {
                 return call_user_func_array([$class, $method], []);

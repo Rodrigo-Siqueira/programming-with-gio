@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\App;
 use App\Config;
+use App\Container;
 use App\Controllers\HomeController;
 use App\Controllers\InvoiceController;
 use App\Exception\RouteNotFoundException;
@@ -17,7 +18,8 @@ session_start();
 define('STORAGE_PATH', dirname(__DIR__, 1) . '/storage');
 define('VIEW_PATH', dirname(__DIR__, 1) . '/views/');
 
-$router = new Router();
+$container = new Container();
+$router = new Router($container);
 $router
     ->get('/', [HomeController::class, 'index'])
     ->get('/download', [HomeController::class, 'download'])
@@ -27,6 +29,7 @@ $router
     ->post('/invoices/create', [InvoiceController::class, 'store']);
 
 (new App(
+    $container,
     $router,
     ['uri' => $_SERVER['REQUEST_URI'], 'method' => $_SERVER['REQUEST_METHOD']],
     new Config(getenv()),
