@@ -9,6 +9,7 @@
         "ext-pdo": "*",
         "ext-pdo_mysql": "*",
         "ext-zip": "*",
+        "psr/container": "^2.0",
         "ramsey/uuid": "^4.9"
     },
     "autoload": {
